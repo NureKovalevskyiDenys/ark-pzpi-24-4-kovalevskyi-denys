@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Denys Kovalevskyi",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -110, "left": 140, "attrs": { "temperature": "23.5", "humidity": "55" } },
+    { "type": "wokwi-potentiometer", "id": "pot_water", "top": -60, "left": -150, "attrs": { "value": "800" } },
+    { "type": "wokwi-potentiometer", "id": "pot_light", "top": 70, "left": -150, "attrs": { "value": "450" } },
+    { "type": "wokwi-slide-switch", "id": "sw_door", "top": 180, "left": -130, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_alarm", "top": 60, "left": 180, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 120, "left": 130, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:SDA", "esp:D15", "green", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+
+    [ "pot_water:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot_water:SIG", "esp:D34", "blue", [ "v0" ] ],
+    [ "pot_water:GND", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "pot_light:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot_light:SIG", "esp:D35", "orange", [ "v0" ] ],
+    [ "pot_light:GND", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "sw_door:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "sw_door:2", "esp:D4", "purple", [ "v0" ] ],
+
+    [ "esp:D2", "r1:1", "yellow", [ "v0" ] ],
+    [ "r1:2", "led_alarm:A", "yellow", [ "v0" ] ],
+    [ "led_alarm:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
