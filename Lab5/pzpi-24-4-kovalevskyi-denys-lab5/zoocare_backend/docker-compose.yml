@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: zoocare_mssql
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "ZooCare_Password123!"
+    ports:
+      - "14333:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'ZooCare_Password123!' -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+# docker compose up --build | docker exec -it zoocare_backend pytest -v -s test_lab3.py
+  backend:
+    build: .
+    container_name: zoocare_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_SERVER: db,1433
+      DB_NAME: ZooCareDB
+      DB_USER: sa
+      DB_PASSWORD: "ZooCare_Password123!"
+      ODBC_DRIVER: "ODBC Driver 18 for SQL Server"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backups:/app/backups
+
+volumes:
+  mssql_data:
